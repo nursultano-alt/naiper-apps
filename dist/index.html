@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Naiper Apps — Open-Source приложения на Rust для ПК и платформа «Кэрин»</title>
+  <meta name="description" content="Портал наших open-source десктопных приложений на Rust и Tauri 2: Кэрин (KerinClass), Construct0r, Operat0r, ZenFlow. Скачивание сборок, документация, архитектура и поддержка.">
+  <script src="/assets/js/boot.js"></script>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="/">
+        <span class="brand-mark">N//R</span>
+        <span class="brand-meta">
+          <span class="brand-name">Naiper Apps</span>
+          <span class="brand-sub">apps.naiper.dev</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a class="nav-link" href="/" aria-current="page">Главная</a>
+        <a class="nav-link" href="/apps">Приложения</a>
+        <a class="nav-link" href="/download">Скачать</a>
+        <a class="nav-link" href="/guide">Инструкция</a>
+        <a class="nav-link" href="/architecture">Архитектура</a>
+        <a class="nav-link" href="/faq">FAQ</a>
+        <a class="nav-link" href="/support">Поддержка</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="theme-switch" role="group" aria-label="Тема оформления">
+          <button class="theme-btn" type="button" data-set-theme="obsidian">Стекло</button>
+          <button class="theme-btn" type="button" data-set-theme="sand">Песок</button>
+          <button class="theme-btn" type="button" data-set-theme="graphite">Графит</button>
+        </div>
+        <a class="btn btn-primary btn-sm" href="/download">Скачать Кэрин</a>
+        <button class="burger-btn" id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Мобильное меню">
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-head">
+        <strong>Навигация</strong>
+        <button class="btn btn-sm btn-ghost" id="drawerCloseBtn" type="button" aria-label="Закрыть меню">✕</button>
+      </div>
+      <a class="nav-link" href="/" aria-current="page">Главная</a>
+      <a class="nav-link" href="/apps">Приложения на Rust</a>
+      <a class="nav-link" href="/download">Скачать Кэрин (Alpha)</a>
+      <a class="nav-link" href="/guide">Инструкция по запуску</a>
+      <a class="nav-link" href="/architecture">Архитектура и UI</a>
+      <a class="nav-link" href="/faq">Частые вопросы</a>
+      <a class="nav-link" href="/support">Поддержка и баги</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow-row">
+            <span class="badge badge-rust"><span class="dot"></span>Rust + Tauri 2</span>
+            <span class="badge badge-sage">Open Source · Local-First</span>
+            <span class="badge badge-warn">Кэрин v0.1.0-alpha (в работе)</span>
+          </div>
+          <h1>Десктопные инструменты на Rust — без лишнего шума</h1>
+          <p class="hero-lead">
+            Единый портал наших открытых программ для Windows: от живого управления учебными командами
+            в <strong>Кэрин (KerinClass)</strong> до локальных мессенджеров и рабочих пространств на
+            <strong>Tauri 2</strong> и «стеклянном» UI.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="/download">Скачать Кэрин (заглушка Alpha)</a>
+            <a class="btn" href="/apps">Каталог всех Rust-приложений</a>
+            <a class="btn btn-ghost" href="/guide">Как пользоваться →</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-box">
+              <div class="metric-k">Стек ПК</div>
+              <div class="metric-v">Rust · Tauri 2</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-k">Флагман</div>
+              <div class="metric-v">Кэрин · 60–80 чел.</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-k">Поддомен</div>
+              <div class="metric-v">apps.naiper.dev</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-frame">
+          <div class="stage-top">
+            <div class="stage-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="seg-tabs" role="tablist" aria-label="Экраны Кэрин">
+              <button class="seg-tab is-active" type="button" role="tab" aria-selected="true"
+                data-stage-tab
+                data-src="/assets/screens/kerin-host-live.png"
+                data-alt="Панель ведущей Кэрин в активном раунде"
+                data-caption="Панель ведущей: живой таймер, команды 1–8, ротация ролей и ответы в реальном времени."
+                data-route="/host · Desktop 1440px">Ведение</button>
+              <button class="seg-tab" type="button" role="tab" aria-selected="false"
+                data-stage-tab
+                data-src="/assets/screens/kerin-host-prepare.png"
+                data-alt="Подготовка занятия в Кэрин"
+                data-caption="Подготовка занятия: загрузка списка, квоты по курсам, конструктор раундов и превью."
+                data-route="/host · Подготовка">Подготовка</button>
+              <button class="seg-tab" type="button" role="tab" aria-selected="false"
+                data-stage-tab
+                data-src="/assets/screens/kerin-tv.png"
+                data-alt="Экран телевизора Кэрин"
+                data-caption="Экран зала / проектора: крупный моноширинный таймер, столы и прогресс сдачи ответов."
+                data-route="/tv · Проектор">Экран ТВ</button>
+              <button class="seg-tab" type="button" role="tab" aria-selected="false"
+                data-stage-tab
+                data-portrait="1"
+                data-src="/assets/screens/kerin-student.png"
+                data-alt="Экран телефона студента Кэрин"
+                data-caption="Телефон студента: вход в 2 касания, карточка команды, роль (Писарь/Спикер/Таймкипер) и задание."
+                data-route="/ · Смартфон">Телефон</button>
+            </div>
+          </div>
+          <div class="stage-viewport" id="stageViewport" role="tabpanel">
+            <img id="stageImg" src="/assets/screens/kerin-host-live.png" alt="Панель ведущей Кэрин в активном раунде">
+          </div>
+          <div class="stage-caption">
+            <span id="stageCaptionText">Панель ведущей: живой таймер, команды 1–8, ротация ролей и ответы в реальном времени.</span>
+            <span class="mono" id="stageCaptionRoute">/host · Desktop 1440px</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="notice-banner">
+          <span class="badge badge-warn">Статус релиза</span>
+          <div>
+            <strong>Кэрин (KerinClass) находится в активной разработке.</strong>
+            На странице <a href="/download" style="text-decoration:underline">скачивания</a> сейчас размещена честная заглушка версии <code>v0.1.0-alpha</code> с описанием текущего прогресса, требований (Node.js &ge; 18, WebView2) и прямым способом запросить тестовый билд.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Навигация по порталу</div>
+            <h2>Всё нужное — на отдельных страницах</h2>
+            <p class="section-sub">Без бесконечного одностраничника: раздельные разделы для скачивания, руководства преподавателя, технической архитектуры и обратной связи.</p>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <a class="glass-card app-card" href="/apps">
+            <span class="badge badge-rust">01 · Каталог</span>
+            <div class="app-card-title">Приложения на Rust</div>
+            <p class="app-card-desc">Кэрин, Construct0r, Operat0r, ZenFlow и ядро zove-rust. Стек, назначение и статус сборок.</p>
+            <div class="card-foot"><span class="mono">5 проектов</span><span>Открыть →</span></div>
+          </a>
+
+          <a class="glass-card app-card" href="/download">
+            <span class="badge badge-warn">02 · Релизы</span>
+            <div class="app-card-title">Скачать Кэрин</div>
+            <p class="app-card-desc">Установщик Windows NSIS и portable <code>Занятие.exe</code>, матрица готовности и заглушка до 1.0.</p>
+            <div class="card-foot"><span class="mono">v0.1.0-alpha</span><span>Перейти →</span></div>
+          </a>
+
+          <a class="glass-card app-card" href="/guide">
+            <span class="badge badge-sage">03 · Мануал</span>
+            <div class="app-card-title">Инструкция</div>
+            <p class="app-card-desc">Запуск в зале, Wi-Fi и Cloudflare-туннель <code>class.naiper.dev</code>, смена PIN, режим Джема и демо.</p>
+            <div class="card-foot"><span class="mono">4 шага</span><span>Читать →</span></div>
+          </a>
+
+          <a class="glass-card app-card" href="/architecture">
+            <span class="badge badge-ok">04 · Инженерия</span>
+            <div class="app-card-title">Архитектура и UI</div>
+            <p class="app-card-desc">Схема процессов Tauri 2, локальный HTTP/SSE, атомарный state и дизайн-система «Стеклянный слой».</p>
+            <div class="card-foot"><span class="mono">SVG + Токены</span><span>Изучить →</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Экосистема на ПК</div>
+            <h2>Что мы строим на Rust и Tauri 2</h2>
+          </div>
+          <a class="btn btn-sm" href="/apps">Смотреть все подробности →</a>
+        </div>
+
+        <div class="grid-3">
+          <article class="glass-card app-card">
+            <div class="app-card-head">
+              <div>
+                <div class="app-card-title">Кэрин (KerinClass)</div>
+                <div class="mono" style="font-size:12px;color:var(--text-mute)">Tauri 2 + Node.js SSE</div>
+              </div>
+              <span class="badge badge-warn">Alpha</span>
+            </div>
+            <p class="app-card-desc">Проведение живых занятий и хакатонов: распределение по командам без повторов, ротация ролей, синхронный таймер на ТВ и телефоны студентов.</p>
+            <div class="tag-row">
+              <span class="tag">Rust</span><span class="tag">Tauri 2</span><span class="tag">SSE</span><span class="tag">Cloudflare Tunnel</span>
+            </div>
+          </article>
+
+          <article class="glass-card app-card">
+            <div class="app-card-head">
+              <div>
+                <div class="app-card-title">Construct0r</div>
+                <div class="mono" style="font-size:12px;color:var(--text-mute)">Axum + SQLite + React</div>
+              </div>
+              <span class="badge badge-sage">Open Source</span>
+            </div>
+            <p class="app-card-desc">Локальный командный мессенджер со стеклянным интерфейсом: каналы, ветки, WebRTC-голос и ИИ-ассистент внутри одного <code>.exe</code>.</p>
+            <div class="tag-row">
+              <span class="tag">axum</span><span class="tag">rusqlite</span><span class="tag">tokio</span><span class="tag">React 18</span>
+            </div>
+          </article>
+
+          <article class="glass-card app-card">
+            <div class="app-card-head">
+              <div>
+                <div class="app-card-title">Operat0r &amp; ZenFlow</div>
+                <div class="mono" style="font-size:12px;color:var(--text-mute)">Desktop Productivity</div>
+              </div>
+              <span class="badge badge-rust">Rust Core</span>
+            </div>
+            <p class="app-card-desc">Канбан-хаб задач с Telegram/DeepSeek и нативным экспортом <code>.docx</code>, а также браузерно-рабочая среда с вертикальными вкладками.</p>
+            <div class="tag-row">
+              <span class="tag">Tauri 2</span><span class="tag">OOXML</span><span class="tag">SQLite</span><span class="tag">TypeScript</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap glass-card" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+        <div>
+          <div class="section-kicker">Баги, идеи и обратная связь</div>
+          <h2 style="font-size:26px;margin-bottom:6px">Нашли баг или хотите предложить функцию?</h2>
+          <p style="color:var(--text-soft)">Пишите напрямую на <span class="mono">nursultan.o@portalcollege.com</span> или соберите готовый баг-репорт на странице поддержки.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="/support">Написать в поддержку</a>
+          <button class="btn" type="button" data-copy="nursultan.o@portalcollege.com" data-copy-msg="Почта nursultan.o@portalcollege.com скопирована">Скопировать почту</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="margin-bottom:10px">
+            <span class="brand-mark">N//R</span>
+            <span class="brand-meta">
+              <span class="brand-name">Naiper Apps</span>
+              <span class="brand-sub">apps.naiper.dev</span>
+            </span>
+          </div>
+          <p style="font-size:13.5px;color:var(--text-soft);max-width:34ch">
+            Открытые настольные программы на Rust и Tauri 2. Основной домен <code>naiper.dev</code> работает независимо, а живые сессии «Кэрин» используют отдельный туннель <code>class.naiper.dev</code>.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Разделы</h4>
+          <div class="footer-links">
+            <a href="/">Главная</a>
+            <a href="/apps">Приложения на Rust</a>
+            <a href="/download">Скачать Кэрин</a>
+            <a href="/guide">Инструкция</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Техническое</h4>
+          <div class="footer-links">
+            <a href="/architecture">Архитектура и UI</a>
+            <a href="/faq">Частые вопросы</a>
+            <a href="/support">Поддержка и баги</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Контакт</h4>
+          <div class="footer-links">
+            <a href="mailto:nursultan.o@portalcollege.com">nursultan.o@portalcollege.com</a>
+            <a href="https://github.com/nursultano-alt" target="_blank" rel="noopener">GitHub · nursultano-alt</a>
+            <a href="/support">Форма баг-репорта →</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Naiper Lab · Open-Source Rust Desktop Suite</span>
+        <span class="mono">Шрифты: Onest · GolosText · JetBrainsMono (OFL)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>

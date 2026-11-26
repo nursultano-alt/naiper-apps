@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Архитектура и UI-система — Naiper Apps</title>
+  <meta name="description" content="Техническая архитектура приложений на Rust и Tauri 2: супервизор процессов Кэрин, SSE, атомарная запись state.json, сравнение с Construct0r и токены Стеклянного слоя.">
+  <script src="/assets/js/boot.js"></script>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="/">
+        <span class="brand-mark">N//R</span>
+        <span class="brand-meta"><span class="brand-name">Naiper Apps</span><span class="brand-sub">apps.naiper.dev</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a class="nav-link" href="/">Главная</a>
+        <a class="nav-link" href="/apps">Приложения</a>
+        <a class="nav-link" href="/download">Скачать</a>
+        <a class="nav-link" href="/guide">Инструкция</a>
+        <a class="nav-link" href="/architecture" aria-current="page">Архитектура</a>
+        <a class="nav-link" href="/faq">FAQ</a>
+        <a class="nav-link" href="/support">Поддержка</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="theme-switch" role="group" aria-label="Тема оформления">
+          <button class="theme-btn" type="button" data-set-theme="obsidian">Стекло</button>
+          <button class="theme-btn" type="button" data-set-theme="sand">Песок</button>
+          <button class="theme-btn" type="button" data-set-theme="graphite">Графит</button>
+        </div>
+        <a class="btn btn-primary btn-sm" href="/download">Скачать Кэрин</a>
+        <button class="burger-btn" id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Мобильное меню">
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-head">
+        <strong>Навигация</strong>
+        <button class="btn btn-sm btn-ghost" id="drawerCloseBtn" type="button" aria-label="Закрыть меню">✕</button>
+      </div>
+      <a class="nav-link" href="/">Главная</a>
+      <a class="nav-link" href="/apps">Приложения на Rust</a>
+      <a class="nav-link" href="/download">Скачать Кэрин (Alpha)</a>
+      <a class="nav-link" href="/guide">Инструкция по запуску</a>
+      <a class="nav-link" href="/architecture" aria-current="page">Архитектура и UI</a>
+      <a class="nav-link" href="/faq">Частые вопросы</a>
+      <a class="nav-link" href="/support">Поддержка и баги</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <div class="breadcrumbs"><a href="/">Главная</a><span>/</span><span>Архитектура и UI</span></div>
+        <div class="eyebrow-row">
+          <span class="badge badge-rust"><span class="dot"></span>Tauri 2 + Rust</span>
+          <span class="badge badge-sage">SSE · Axum · SQLite</span>
+          <span class="badge">Стеклянный слой UI</span>
+        </div>
+        <h1>Архитектура приложений и дизайн-система</h1>
+        <p class="page-lead">
+          Как устроены процессы, хранение состояния без блокировок OneDrive, реальное время для 80 телефонов и единый «стеклянный» интерфейс наших продуктов.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:8px">
+      <div class="wrap glass-card">
+        <div class="section-head" style="margin-bottom:14px">
+          <div>
+            <div class="section-kicker">Схема потока данных · Кэрин</div>
+            <h2 style="font-size:24px">Tauri 2 супервизор + Node.js SSE + Cloudflare Tunnel</h2>
+          </div>
+          <span class="mono" style="font-size:12px;color:var(--text-mute)">desktop/src-tauri/src/main.rs ↔ app/server.js</span>
+        </div>
+
+        <div class="arch-svg-wrap" role="img" aria-label="Схема архитектуры Кэрин">
+          <svg viewBox="0 0 960 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#b9c7a8"/>
+              </marker>
+            </defs>
+
+            <!-- Box 1: Tauri Rust -->
+            <rect x="20" y="28" width="240" height="122" rx="14" fill="#12141a" stroke="#df8563" stroke-opacity="0.65" stroke-width="1.5"/>
+            <text x="38" y="56" fill="#df8563" font-family="JetBrainsMono, monospace" font-size="11" font-weight="700">RUST · TAURI 2 SHELL</text>
+            <text x="38" y="80" fill="#f3f4f6" font-family="Onest, sans-serif" font-size="16" font-weight="700">Занятие.exe (main.rs)</text>
+            <text x="38" y="102" fill="#a6abb6" font-family="GolosText, sans-serif" font-size="12">• Ищет свободный порт 3000–3010</text>
+            <text x="38" y="120" fill="#a6abb6" font-family="GolosText, sans-serif" font-size="12">• Генерирует x-shutdown-secret</text>
+            <text x="38" y="138" fill="#a6abb6" font-family="GolosText, sans-serif" font-size="12">• Открывает 2 WebView: Host + TV</text>
+
+            <!-- Box 2: Node.js Server -->
+            <rect x="330" y="28" width="290" height="156" rx="14" fill="#12141a" stroke="#b9c7a8" stroke-opacity="0.7" stroke-width="1.5"/>
+            <text x="348" y="56" fill="#b9c7a8" font-family="JetBrainsMono, monospace" font-size="11" font-weight="700">NODE.JS &ge; 18 · ZERO DEPS</text>
+            <text x="348" y="80" fill="#f3f4f6" font-family="Onest, sans-serif" font-size="16" font-weight="700">app/server.js (:3000)</text>
+            <text x="348" y="102" fill="#a6abb6" font-family="GolosText, sans-serif" font-size="12">• GET /events (SSE stream для 80 чел.)</text>
+            <text x="348" y="120" fill="#a6abb6" font-family="GolosText, sans-serif" font-size="12">• lib/split.js (Social Golfer рассадка)</text>
+            <text x="348" y="138" fill="#a6abb6" font-family="GolosText, sans-serif" font-size="12">• lib/timer.js + lib/discord.js (OAuth2)</text>
+            <text x="348" y="156" fill="#a6abb6" font-family="GolosText, sans-serif" font-size="12">• HttpOnly cookie (kerin_host) + rate-limit</text>
+
+            <!-- Box 3: Persistence -->
+            <rect x="330" y="216" width="290" height="98" rx="14" fill="#12141a" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.2"/>
+            <text x="348" y="242" fill="#ebb24d" font-family="JetBrainsMono, monospace" font-size="11" font-weight="700">%LOCALAPPDATA%\KerinClass</text>
+            <text x="348" y="264" fill="#f3f4f6" font-family="Onest, sans-serif" font-size="15" font-weight="700">state.json + config.json</text>
+            <text x="348" y="284" fill="#a6abb6" font-family="GolosText, sans-serif" font-size="12">• Вне OneDrive (без блокировок sync)</text>
+            <text x="348" y="302" fill="#a6abb6" font-family="GolosText, sans-serif" font-size="12">• Атомарная запись .tmp + EBUSY retry</text>
+
+            <!-- Box 4: Clients & Tunnel -->
+            <rect x="695" y="28" width="245" height="122" rx="14" fill="#12141a" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.2"/>
+            <text x="713" y="56" fill="#5bc97c" font-family="JetBrainsMono, monospace" font-size="11" font-weight="700">ЭКРАНЫ И УСТРОЙСТВА</text>
+            <text x="713" y="80" fill="#f3f4f6" font-family="Onest, sans-serif" font-size="15" font-weight="700">Зал и телефоны</text>
+            <text x="713" y="102" fill="#a6abb6" font-family="GolosText, sans-serif" font-size="12">• /host — Панель ведущей</text>
+            <text x="713" y="120" fill="#a6abb6" font-family="GolosText, sans-serif" font-size="12">• /tv — Проектор зала (10м+)</text>
+            <text x="713" y="138" fill="#a6abb6" font-family="GolosText, sans-serif" font-size="12">• / — Смартфоны студентов</text>
+
+            <!-- Box 5: Cloudflare Tunnel -->
+            <rect x="695" y="190" width="245" height="124" rx="14" fill="#12141a" stroke="#df8563" stroke-opacity="0.55" stroke-width="1.2"/>
+            <text x="713" y="216" fill="#df8563" font-family="JetBrainsMono, monospace" font-size="11" font-weight="700">CLOUDFLARED TUNNEL</text>
+            <text x="713" y="240" fill="#f3f4f6" font-family="Onest, sans-serif" font-size="15" font-weight="700">Внешний HTTPS-доступ</text>
+            <text x="713" y="262" fill="#a6abb6" font-family="GolosText, sans-serif" font-size="12">• Quick: *.trycloudflare.com</text>
+            <text x="713" y="280" fill="#a6abb6" font-family="GolosText, sans-serif" font-size="12">• Named: class.naiper.dev</text>
+            <text x="713" y="298" fill="#a6abb6" font-family="GolosText, sans-serif" font-size="12">• Корень naiper.dev не затронут</text>
+
+            <!-- Arrows -->
+            <line x1="260" y1="88" x2="324" y2="88" stroke="#b9c7a8" stroke-width="1.8" marker-end="url(#arrow)"/>
+            <text x="266" y="79" fill="#a6abb6" font-family="JetBrainsMono, monospace" font-size="10">spawn/IPC</text>
+
+            <line x1="475" y1="184" x2="475" y2="210" stroke="#b9c7a8" stroke-width="1.8" marker-end="url(#arrow)"/>
+            <line x1="620" y1="88" x2="689" y2="88" stroke="#b9c7a8" stroke-width="1.8" marker-end="url(#arrow)"/>
+            <text x="628" y="79" fill="#a6abb6" font-family="JetBrainsMono, monospace" font-size="10">HTTP/SSE</text>
+
+            <line x1="620" y1="148" x2="690" y2="236" stroke="#df8563" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap glass-card">
+        <div class="section-kicker">Два паттерна нашей линейки</div>
+        <h2 style="font-size:24px;margin-bottom:14px">Сравнение архитектур: Кэрин vs Construct0r / Operat0r</h2>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr><th>Критерий</th><th>Кэрин (KerinClass)</th><th>Construct0r / Operat0r / ZenFlow</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Модель процесса</td><td>Tauri 2 супервизор + дочерний HTTP/SSE процесс <code>server.js</code></td><td>Единый процесс: <code>tokio</code> + <code>axum</code> или Tauri IPC живут прямо в бинарнике</td></tr>
+              <tr><td>Сетевой доступ</td><td>Открыт в локальную сеть + опциональный Cloudflare Tunnel для телефонов</td><td>Строгий loopback <code>127.0.0.1</code> — наружу порт не открывается</td></tr>
+              <tr><td>Хранение данных</td><td>Атомарный <code>state.json</code> в <code>%LOCALAPPDATA%\KerinClass\data</code></td><td>SQLite (<code>rusqlite</code>) в <code>%APPDATA%</code> / <code>Документы</code></td></tr>
+              <tr><td>Реальное время</td><td>Server-Sent Events (<code>GET /events</code>) для мгновенной смены тем, таймера и ответов</td><td>WebSocket (<code>/ws</code>) + <code>useSyncExternalStore</code> или IPC-события</td></tr>
+              <tr><td>Безопасность</td><td><code>HttpOnly</code> cookie, rate-limit PIN, <code>x-shutdown-secret</code>, formula-safe CSV</td><td>Argon2 + JWT с отзывом сессий, DPAPI-шифрование ключей, CSP</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap grid-2">
+        <div class="glass-card">
+          <div class="section-kicker">Дизайн-система</div>
+          <h2 style="font-size:24px;margin-bottom:12px">Философия «Стеклянного слоя»</h2>
+          <ul class="spec-list">
+            <li><strong>Поверхность вместо рамки:</strong> ступенчатая рампа фонов <code>--bg → --panel → --raise</code> отделяет блоки глубиной, а границы остаются волосяными (1px, 7–14% прозрачности).</li>
+            <li><strong>Тихая роскошь:</strong> приглушённый шалфей <code>#b9c7a8</code> и тёплый металл <code>#df8563</code> вместо кричащего неона.</li>
+            <li><strong>Вес шрифта вместо цвета:</strong> иерархия читается типографикой и моноширинными тегами, а таймеры для проектора всегда набираются <code>tabular-nums</code>.</li>
+            <li><strong>Мгновенное переключение тем:</strong> все цвета вынесены в CSS-переменные <code>[data-theme]</code> — этот портал также работает на 3 темах («Стекло», «Песок», «Графит»).</li>
+          </ul>
+        </div>
+
+        <div class="glass-card">
+          <div class="section-kicker">Живые токены этого сайта</div>
+          <h2 style="font-size:24px;margin-bottom:14px">Палитра поверхностей и акцентов</h2>
+          <div class="swatch-grid">
+            <div class="swatch">
+              <div class="swatch-color" style="background:#050507"></div>
+              <div class="swatch-name">--bg (Obsidian)</div>
+              <div class="swatch-hex">#050507</div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background:#181a20"></div>
+              <div class="swatch-name">--raise-solid</div>
+              <div class="swatch-hex">#181a20</div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background:#b9c7a8"></div>
+              <div class="swatch-name">--accent (Sage)</div>
+              <div class="swatch-hex">#b9c7a8</div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background:#df8563"></div>
+              <div class="swatch-name">--rust (Copper)</div>
+              <div class="swatch-hex">#df8563</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="margin-bottom:10px"><span class="brand-mark">N//R</span><span class="brand-meta"><span class="brand-name">Naiper Apps</span><span class="brand-sub">apps.naiper.dev</span></span></div>
+          <p style="font-size:13.5px;color:var(--text-soft)">Открытые настольные программы на Rust и Tauri 2.</p>
+        </div>
+        <div class="footer-col"><h4>Разделы</h4><div class="footer-links"><a href="/">Главная</a><a href="/apps">Приложения на Rust</a><a href="/download">Скачать Кэрин</a><a href="/guide">Инструкция</a></div></div>
+        <div class="footer-col"><h4>Техническое</h4><div class="footer-links"><a href="/architecture">Архитектура и UI</a><a href="/faq">Частые вопросы</a><a href="/support">Поддержка и баги</a></div></div>
+        <div class="footer-col"><h4>Контакт</h4><div class="footer-links"><a href="mailto:nursultan.o@portalcollege.com">nursultan.o@portalcollege.com</a><a href="https://github.com/nursultano-alt" target="_blank" rel="noopener">GitHub · nursultano-alt</a></div></div>
+      </div>
+      <div class="footer-bottom"><span>Naiper Lab · Open-Source Rust Desktop Suite</span><span class="mono">apps.naiper.dev</span></div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>

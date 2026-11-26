@@ -1,0 +1,17 @@
+{
+  "name": "naiper-apps",
+  "main": "worker.js",
+  "compatibility_date": "2025-01-01",
+  "routes": [
+    {
+      "pattern": "apps.naiper.dev",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none"
+  }
+}

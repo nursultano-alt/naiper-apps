@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Частые вопросы (FAQ) — Naiper Apps</title>
+  <meta name="description" content="Ответы на частые вопросы о скачивании Кэрин, локальной работе без интернета, поддомене naiper.dev, смене PIN и открытом коде на Rust.">
+  <script src="/assets/js/boot.js"></script>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="/">
+        <span class="brand-mark">N//R</span>
+        <span class="brand-meta"><span class="brand-name">Naiper Apps</span><span class="brand-sub">apps.naiper.dev</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a class="nav-link" href="/">Главная</a>
+        <a class="nav-link" href="/apps">Приложения</a>
+        <a class="nav-link" href="/download">Скачать</a>
+        <a class="nav-link" href="/guide">Инструкция</a>
+        <a class="nav-link" href="/architecture">Архитектура</a>
+        <a class="nav-link" href="/faq" aria-current="page">FAQ</a>
+        <a class="nav-link" href="/support">Поддержка</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="theme-switch" role="group" aria-label="Тема оформления">
+          <button class="theme-btn" type="button" data-set-theme="obsidian">Стекло</button>
+          <button class="theme-btn" type="button" data-set-theme="sand">Песок</button>
+          <button class="theme-btn" type="button" data-set-theme="graphite">Графит</button>
+        </div>
+        <a class="btn btn-primary btn-sm" href="/download">Скачать Кэрин</a>
+        <button class="burger-btn" id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Мобильное меню">
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-head">
+        <strong>Навигация</strong>
+        <button class="btn btn-sm btn-ghost" id="drawerCloseBtn" type="button" aria-label="Закрыть меню">✕</button>
+      </div>
+      <a class="nav-link" href="/">Главная</a>
+      <a class="nav-link" href="/apps">Приложения на Rust</a>
+      <a class="nav-link" href="/download">Скачать Кэрин (Alpha)</a>
+      <a class="nav-link" href="/guide">Инструкция по запуску</a>
+      <a class="nav-link" href="/architecture">Архитектура и UI</a>
+      <a class="nav-link" href="/faq" aria-current="page">Частые вопросы</a>
+      <a class="nav-link" href="/support">Поддержка и баги</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <div class="breadcrumbs"><a href="/">Главная</a><span>/</span><span>Частые вопросы</span></div>
+        <div class="eyebrow-row">
+          <span class="badge badge-sage">База знаний</span>
+          <span class="badge">Кэрин · Rust · Сеть</span>
+        </div>
+        <h1>Частые вопросы</h1>
+        <p class="page-lead">
+          Собрали ответы по статусу сборки, настройке Wi-Fi / Cloudflare Tunnel, безопасности данных и нашим Rust-приложениям.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:8px">
+      <div class="wrap">
+        <div class="faq-toolbar">
+          <div class="seg-tabs" role="group" aria-label="Категории FAQ">
+            <button class="seg-tab is-active" type="button" data-faq-cat="all">Все вопросы</button>
+            <button class="seg-tab" type="button" data-faq-cat="release">Загрузка и статус</button>
+            <button class="seg-tab" type="button" data-faq-cat="network">Сеть и домен</button>
+            <button class="seg-tab" type="button" data-faq-cat="usage">Занятие и роли</button>
+            <button class="seg-tab" type="button" data-faq-cat="security">Безопасность</button>
+          </div>
+          <div style="width:min(320px, 100%)">
+            <input class="inp" id="faqSearch" type="search" placeholder="Поиск по вопросам…" aria-label="Поиск по FAQ">
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" data-faq-item data-faq-cat-val="release" open>
+            <summary>Почему на странице скачивания сейчас заглушка вместо готового установщика?</summary>
+            <div class="faq-body">
+              Программа «Кэрин» (KerinClass) находится в стадии активной полировки перед стабильным публичным релизом. Чтобы не выкладывать сырую сборку, мы оставили честную заглушку с описанием готовности. Если хотите протестировать ранний билд на занятии уже сейчас — напишите на <a href="mailto:nursultan.o@portalcollege.com" style="text-decoration:underline">nursultan.o@portalcollege.com</a>.
+            </div>
+          </details>
+
+          <details class="faq-item" data-faq-item data-faq-cat-val="release">
+            <summary>Зачем программе нужен Node.js, если оболочка написана на Rust (Tauri 2)?</summary>
+            <div class="faq-body">
+              Сейчас Tauri 2 (Rust) выступает как нативная оболочка и супервизор окон (Host + TV), а логика реального времени (SSE для 60–80 телефонов) работает в дочернем процессе <code>app/server.js</code> на чистом Node.js &ge; 18 без npm-зависимостей. В следующих версиях планируется полностью автономный бинарник без требования устанавливать Node.js отдельно.
+            </div>
+          </details>
+
+          <details class="faq-item" data-faq-item data-faq-cat-val="network">
+            <summary>Можно ли проводить занятие вообще без интернета?</summary>
+            <div class="faq-body">
+              Да. Если ноутбук ведущей и телефоны студентов подключены к одному роутеру / Wi-Fi сети, приложение работает полностью локально по адресу вида <code>http://192.168.X.XX:3000</code> и QR-коду на экране ТВ. Также есть «Режим без телефонов» прямо в панели ведущей.
+            </div>
+          </details>
+
+          <details class="faq-item" data-faq-item data-faq-cat-val="network">
+            <summary>Что делать, если школьный Wi-Fi не даёт телефонам открыть локальный IP ноутбука?</summary>
+            <div class="faq-body">
+              Во многих учебных сетях включена изоляция клиентов (Client Isolation). В этом случае нажмите в панели ведущей <strong>«Доступ и QR → Включить публичную ссылку»</strong> (поднимет быстрый HTTPS-туннель <code>trycloudflare.com</code>) или один раз настройте постоянный поддомен <code>class.naiper.dev</code> через мастер <code>Настроить_домен_naiper.cmd</code>. Студенты смогут заходить даже с мобильного интернета.
+            </div>
+          </details>
+
+          <details class="faq-item" data-faq-item data-faq-cat-val="network">
+            <summary>Как распределены поддомены на naiper.dev и не сломается ли основной сайт?</summary>
+            <div class="faq-body">
+              Нет. Корневой домен <code>naiper.dev</code> продолжает обслуживать основной портал. Этот сайт с документацией и загрузками предназначен для отдельного поддомена <code>apps.naiper.dev</code>, а живые учебные сессии «Кэрин» привязываются к своему туннелю <code>class.naiper.dev</code>.
+            </div>
+          </details>
+
+          <details class="faq-item" data-faq-item data-faq-cat-val="usage">
+            <summary>Как работает анти-повторная рассадка и фильтр по курсам?</summary>
+            <div class="faq-body">
+              Алгоритм <code>split.js</code> (Social Golfer) запоминает прошлые раунды и минимизирует повторные встречи одних и тех же студентов за одним столом. При выборе «Перемешать» можно включить приоритет курсов (например, чтобы Лидами стали первокурсники) или фильтр «Сначала кто ещё не был в роли». Если рассадка не подошла — кнопка «Откатить» вернёт прошлый состав и историю ролей.
+            </div>
+          </details>
+
+          <details class="faq-item" data-faq-item data-faq-cat-val="usage">
+            <summary>В чём разница между режимами «Занятие» и «Джем / Хакатон»?</summary>
+            <div class="faq-body">
+              <strong>«Занятие (раунды)»</strong> рассчитано на серию коротких раундов по 5–15 минут с быстрой перетасовкой команд, таймером и сбором текстовых ответов. <strong>«Джем / Хакатон»</strong> переключает экран в режим длительной работы с контрольными точками (чекпоинтами), отметками прогресса команд и напоминаниями не сдавшим.
+            </div>
+          </details>
+
+          <details class="faq-item" data-faq-item data-faq-cat-val="security">
+            <summary>Безопасно ли открывать приложение в сеть через публичную ссылку?</summary>
+            <div class="faq-body">
+              Да, если выполнить одно обязательное правило: <strong>смените стандартный PIN <code>1234</code></strong> в разделе «Доступ и QR» до показа ссылки аудитории. Вход ведущей защищён <code>HttpOnly; SameSite=Lax</code> cookie и ограничением попыток (после 10 неверных вводов за 5 минут срабатывает блокировка <code>429</code>), а режим <code>/demo.html</code> по умолчанию закрыт для внешних пользователей.
+            </div>
+          </details>
+
+          <details class="faq-item" data-faq-item data-faq-cat-val="security">
+            <summary>Где хранятся списки студентов и результаты ответов?</summary>
+            <div class="faq-body">
+              Локально на компьютере ведущей в папке <code>%LOCALAPPDATA%\KerinClass\data</code> (специально вынесено из OneDrive, чтобы облачная синхронизация не блокировала запись файла <code>state.json</code> во время занятия). Внешним серверам данные не отправляются.
+            </div>
+          </details>
+
+          <details class="faq-item" data-faq-item data-faq-cat-val="release">
+            <summary>Куда писать о багах, идеях и вкладе в open-source код?</summary>
+            <div class="faq-body">
+              Напрямую на почту <a href="mailto:nursultan.o@portalcollege.com" style="text-decoration:underline">nursultan.o@portalcollege.com</a> или через конструктор обращений на странице <a href="/support" style="text-decoration:underline">Поддержка</a>.
+            </div>
+          </details>
+        </div>
+
+        <div class="glass-card hide" id="faqEmpty" style="margin-top:16px;text-align:center">
+          <p style="color:var(--text-soft);margin-bottom:10px">По вашему запросу ничего не найдено.</p>
+          <a class="btn btn-sm btn-primary" href="/support">Задать вопрос на почту →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="margin-bottom:10px"><span class="brand-mark">N//R</span><span class="brand-meta"><span class="brand-name">Naiper Apps</span><span class="brand-sub">apps.naiper.dev</span></span></div>
+          <p style="font-size:13.5px;color:var(--text-soft)">Открытые настольные программы на Rust и Tauri 2.</p>
+        </div>
+        <div class="footer-col"><h4>Разделы</h4><div class="footer-links"><a href="/">Главная</a><a href="/apps">Приложения на Rust</a><a href="/download">Скачать Кэрин</a><a href="/guide">Инструкция</a></div></div>
+        <div class="footer-col"><h4>Техническое</h4><div class="footer-links"><a href="/architecture">Архитектура и UI</a><a href="/faq">Частые вопросы</a><a href="/support">Поддержка и баги</a></div></div>
+        <div class="footer-col"><h4>Контакт</h4><div class="footer-links"><a href="mailto:nursultan.o@portalcollege.com">nursultan.o@portalcollege.com</a><a href="https://github.com/nursultano-alt" target="_blank" rel="noopener">GitHub · nursultano-alt</a></div></div>
+      </div>
+      <div class="footer-bottom"><span>Naiper Lab · Open-Source Rust Desktop Suite</span><span class="mono">apps.naiper.dev</span></div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>

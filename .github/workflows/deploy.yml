@@ -1,0 +1,45 @@
+name: Build and Deploy Naiper Apps (apps.naiper.dev)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Syntax Check & Build dist
+        run: |
+          node --check worker.js
+          node --check build_dist.mjs
+          node --check public/assets/js/boot.js
+          node --check public/assets/js/app.js
+          node build_dist.mjs
+
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: naiper-apps-dist
+          path: dist/
+          retention-days: 30
+
+      - name: Deploy to Cloudflare Workers (apps.naiper.dev)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+            npx --yes wrangler deploy
+          else
+            echo "::notice title=Cloudflare Token Required::Добавьте секрет CLOUDFLARE_API_TOKEN в настройках репозитория или подключите репозиторий в Cloudflare Workers & Pages для автодеплоя на apps.naiper.dev."
+          fi

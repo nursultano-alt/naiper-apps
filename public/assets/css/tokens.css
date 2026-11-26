@@ -1,0 +1,172 @@
+@font-face {
+  font-family: 'Onest';
+  src: url('../fonts/Onest.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GolosText';
+  src: url('../fonts/GolosText.ttf') format('truetype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrainsMono';
+  src: url('../fonts/JetBrainsMono.ttf') format('truetype');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root,
+[data-theme="obsidian"] {
+  --bg: #050507;
+  --bg-elevated: #0a0b0e;
+  --panel: rgba(14, 15, 19, 0.72);
+  --panel-solid: #0f1014;
+  --raise: rgba(24, 26, 32, 0.78);
+  --raise-solid: #181a20;
+  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --glass-blur: blur(22px) saturate(1.2);
+
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.14);
+
+  --text: #f3f4f6;
+  --text-soft: #a6abb6;
+  --text-mute: #6b7280;
+
+  --accent: #b9c7a8;
+  --accent-ink: #0a0d08;
+  --accent-soft: rgba(185, 199, 168, 0.12);
+
+  --rust: #df8563;
+  --rust-soft: rgba(223, 133, 99, 0.14);
+
+  --ok: #5bc97c;
+  --ok-soft: rgba(91, 201, 124, 0.14);
+  --warn: #ebb24d;
+  --warn-soft: rgba(235, 178, 77, 0.14);
+  --bad: #ef6461;
+  --bad-soft: rgba(239, 100, 97, 0.14);
+
+  --btn-primary-bg: #eef0eb;
+  --btn-primary-ink: #0b0c0e;
+  --btn-primary-hover: #ffffff;
+
+  --shadow-float: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.32);
+
+  --glow-1: rgba(185, 199, 168, 0.075);
+  --glow-2: rgba(223, 133, 99, 0.065);
+  --code-bg: #08090c;
+  --scrim: rgba(3, 4, 6, 0.72);
+}
+
+[data-theme="sand"] {
+  --bg: #f4f1ea;
+  --bg-elevated: #ece8de;
+  --panel: rgba(255, 253, 248, 0.78);
+  --panel-solid: #fffdf8;
+  --raise: rgba(246, 242, 233, 0.9);
+  --raise-solid: #f6f2e9;
+  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --glass-blur: blur(20px) saturate(1.15);
+
+  --line: rgba(32, 29, 23, 0.09);
+  --line-strong: rgba(32, 29, 23, 0.18);
+
+  --text: #1c1a16;
+  --text-soft: #575248;
+  --text-mute: #817a6d;
+
+  --accent: #4e6340;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(78, 99, 64, 0.11);
+
+  --rust: #b55432;
+  --rust-soft: rgba(181, 84, 50, 0.11);
+
+  --ok: #267b45;
+  --ok-soft: rgba(38, 123, 69, 0.11);
+  --warn: #a6690a;
+  --warn-soft: rgba(166, 105, 10, 0.12);
+  --bad: #bd3632;
+  --bad-soft: rgba(189, 54, 50, 0.11);
+
+  --btn-primary-bg: #1c1a16;
+  --btn-primary-ink: #faf8f2;
+  --btn-primary-hover: #2f2b24;
+
+  --shadow-float: 0 22px 54px rgba(32, 29, 23, 0.14);
+  --shadow-card: 0 10px 28px rgba(32, 29, 23, 0.07);
+
+  --glow-1: rgba(78, 99, 64, 0.08);
+  --glow-2: rgba(181, 84, 50, 0.07);
+  --code-bg: #ebe6db;
+  --scrim: rgba(28, 26, 22, 0.45);
+}
+
+[data-theme="graphite"] {
+  --bg: #161412;
+  --bg-elevated: #1d1a17;
+  --panel: rgba(33, 29, 25, 0.78);
+  --panel-solid: #211d19;
+  --raise: rgba(45, 39, 34, 0.86);
+  --raise-solid: #2d2722;
+  --glass-inset: inset 0 1px 0 rgba(236, 200, 128, 0.08);
+  --glass-blur: blur(22px) saturate(1.15);
+
+  --line: rgba(236, 200, 128, 0.11);
+  --line-strong: rgba(236, 200, 128, 0.22);
+
+  --text: #f4eee4;
+  --text-soft: #bfb4a3;
+  --text-mute: #887d6d;
+
+  --accent: #dfc17f;
+  --accent-ink: #1a150d;
+  --accent-soft: rgba(223, 193, 127, 0.14);
+
+  --rust: #e28661;
+  --rust-soft: rgba(226, 134, 97, 0.14);
+
+  --ok: #6cc984;
+  --ok-soft: rgba(108, 201, 132, 0.14);
+  --warn: #ecc058;
+  --warn-soft: rgba(236, 192, 88, 0.14);
+  --bad: #ec6c67;
+  --bad-soft: rgba(236, 108, 103, 0.14);
+
+  --btn-primary-bg: #e7cfa0;
+  --btn-primary-ink: #1a150d;
+  --btn-primary-hover: #f3dfb8;
+
+  --shadow-float: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.34);
+
+  --glow-1: rgba(223, 193, 127, 0.08);
+  --glow-2: rgba(226, 134, 97, 0.07);
+  --code-bg: #12100e;
+  --scrim: rgba(12, 10, 8, 0.72);
+}
+
+:root {
+  --font-display: 'Onest', sans-serif;
+  --font-sans: 'GolosText', sans-serif;
+  --font-mono: 'JetBrainsMono', monospace;
+
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 26px;
+  --r-pill: 999px;
+
+  --container: 1200px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 180ms;
+}

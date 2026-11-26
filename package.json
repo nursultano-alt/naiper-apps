@@ -1,0 +1,10 @@
+{
+  "name": "naiper-apps-portal",
+  "version": "1.0.0",
+  "description": "Multi-page portal for open-source Rust desktop apps and KerinClass on apps.naiper.dev",
+  "type": "module",
+  "scripts": {
+    "build": "node build_dist.mjs",
+    "deploy": "npx wrangler deploy"
+  }
+}

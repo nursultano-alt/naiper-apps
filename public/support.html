@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Поддержка, баги и предложения — Naiper Apps</title>
+  <meta name="description" content="Связаться с разработчиком: сообщить о баге, предложить новую функцию или запросить сборку Кэрин и Rust-приложений на nursultan.o@portalcollege.com.">
+  <script src="/assets/js/boot.js"></script>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="/">
+        <span class="brand-mark">N//R</span>
+        <span class="brand-meta"><span class="brand-name">Naiper Apps</span><span class="brand-sub">apps.naiper.dev</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a class="nav-link" href="/">Главная</a>
+        <a class="nav-link" href="/apps">Приложения</a>
+        <a class="nav-link" href="/download">Скачать</a>
+        <a class="nav-link" href="/guide">Инструкция</a>
+        <a class="nav-link" href="/architecture">Архитектура</a>
+        <a class="nav-link" href="/faq">FAQ</a>
+        <a class="nav-link" href="/support" aria-current="page">Поддержка</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="theme-switch" role="group" aria-label="Тема оформления">
+          <button class="theme-btn" type="button" data-set-theme="obsidian">Стекло</button>
+          <button class="theme-btn" type="button" data-set-theme="sand">Песок</button>
+          <button class="theme-btn" type="button" data-set-theme="graphite">Графит</button>
+        </div>
+        <a class="btn btn-primary btn-sm" href="/download">Скачать Кэрин</a>
+        <button class="burger-btn" id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Мобильное меню">
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-head">
+        <strong>Навигация</strong>
+        <button class="btn btn-sm btn-ghost" id="drawerCloseBtn" type="button" aria-label="Закрыть меню">✕</button>
+      </div>
+      <a class="nav-link" href="/">Главная</a>
+      <a class="nav-link" href="/apps">Приложения на Rust</a>
+      <a class="nav-link" href="/download">Скачать Кэрин (Alpha)</a>
+      <a class="nav-link" href="/guide">Инструкция по запуску</a>
+      <a class="nav-link" href="/architecture">Архитектура и UI</a>
+      <a class="nav-link" href="/faq">Частые вопросы</a>
+      <a class="nav-link" href="/support" aria-current="page">Поддержка и баги</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <div class="breadcrumbs"><a href="/">Главная</a><span>/</span><span>Поддержка, баги и предложения</span></div>
+        <div class="eyebrow-row">
+          <span class="badge badge-sage"><span class="dot"></span>Gmail · Прямой контакт</span>
+          <span class="badge">Баг-репорты · Идеи · Доступ</span>
+        </div>
+        <h1>Поддержка, баги и предложения</h1>
+        <p class="page-lead">
+          Если программа упала, возникла проблема с туннелем/Wi-Fi или есть идея новой функции — пишите на официальную почту поддержки: <strong>nursultan.o@portalcollege.com</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:8px">
+      <div class="wrap grid-2">
+        <div class="glass-card">
+          <div class="section-kicker">Конструктор письма</div>
+          <h2 style="font-size:24px;margin-bottom:14px">Подготовить обращение</h2>
+          <form class="form-grid" id="supportForm">
+            <div class="field">
+              <label for="supKind">Тип обращения</label>
+              <select class="sel" id="supKind">
+                <option value="Баг / ошибка">Баг / ошибка</option>
+                <option value="Предложение новой фичи">Предложение новой фичи</option>
+                <option value="Запрос ранней сборки Кэрин">Запрос ранней сборки Кэрин</option>
+                <option value="Вопрос по настройке / домену">Вопрос по настройке / домену</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="supApp">Приложение</label>
+              <select class="sel" id="supApp">
+                <option value="Кэрин (KerinClass)">Кэрин (KerinClass)</option>
+                <option value="Construct0r">Construct0r</option>
+                <option value="Operat0r">Operat0r</option>
+                <option value="ZenFlow">ZenFlow</option>
+                <option value="zove-rust">zove-rust</option>
+                <option value="Портал apps.naiper.dev">Портал apps.naiper.dev</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="supOs">ОС и среда</label>
+              <input class="inp" id="supOs" type="text" value="Windows 11 x64" placeholder="Например: Windows 11, Node.js 22">
+            </div>
+            <div class="field">
+              <label for="supTitle">Краткая тема</label>
+              <input class="inp" id="supTitle" type="text" placeholder="Например: не открывается QR на телефоне">
+            </div>
+            <div class="field is-full">
+              <label for="supBody">Подробности / шаги воспроизведения</label>
+              <textarea class="textarea" id="supBody" placeholder="Что вы нажали, что ожидали увидеть и что произошло на самом деле…"></textarea>
+            </div>
+            <div class="field is-full" style="flex-direction:row;flex-wrap:wrap;gap:10px;padding-top:4px">
+              <a class="btn btn-primary" id="supGmailBtn" href="https://mail.google.com/mail/?view=cm&fs=1&to=nursultan.o@portalcollege.com" target="_blank" rel="noopener">Открыть в Gmail ↗</a>
+              <a class="btn" id="supMailtoBtn" href="mailto:nursultan.o@portalcollege.com">Почтовый клиент (mailto)</a>
+              <button class="btn btn-ghost" id="supCopyBtn" type="button">Скопировать текст</button>
+            </div>
+          </form>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div class="glass-card">
+            <div class="section-kicker">Прямая почта</div>
+            <h2 style="font-size:22px;margin-bottom:8px">nursultan.o@portalcollege.com</h2>
+            <p style="color:var(--text-soft);margin-bottom:14px">
+              Почтовый ящик работает напрямую через Gmail. Форма слева не отправляет письма через скрытый сервер — она сразу формирует корректное письмо для Gmail Web, системного почтовика или буфера обмена.
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn btn-sm" type="button" data-copy="nursultan.o@portalcollege.com" data-copy-msg="Адрес nursultan.o@portalcollege.com скопирован">Скопировать адрес</button>
+              <a class="btn btn-sm btn-ghost" href="/faq">Сначала проверить FAQ</a>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="section-kicker">Предпросмотр письма</div>
+            <pre class="code-block" id="supPreview" style="margin:0;white-space:pre-wrap"></pre>
+          </div>
+
+          <div class="glass-card">
+            <div class="section-kicker">Чек-лист для быстрого фикса бага</div>
+            <ul class="spec-list">
+              <li>Укажите название программы и этап (подготовка, раунд, Джем, туннель).</li>
+              <li>Если проблема с «Кэрин» — приложите скриншот окна и (при наличии) файл <code>state.json</code> из <code>%LOCALAPPDATA%\KerinClass\data</code>.</li>
+              <li>Для сетевых ошибок уточните, использовался школьный Wi-Fi, Quick Tunnel или <code>class.naiper.dev</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="margin-bottom:10px"><span class="brand-mark">N//R</span><span class="brand-meta"><span class="brand-name">Naiper Apps</span><span class="brand-sub">apps.naiper.dev</span></span></div>
+          <p style="font-size:13.5px;color:var(--text-soft)">Открытые настольные программы на Rust и Tauri 2.</p>
+        </div>
+        <div class="footer-col"><h4>Разделы</h4><div class="footer-links"><a href="/">Главная</a><a href="/apps">Приложения на Rust</a><a href="/download">Скачать Кэрин</a><a href="/guide">Инструкция</a></div></div>
+        <div class="footer-col"><h4>Техническое</h4><div class="footer-links"><a href="/architecture">Архитектура и UI</a><a href="/faq">Частые вопросы</a><a href="/support">Поддержка и баги</a></div></div>
+        <div class="footer-col"><h4>Контакт</h4><div class="footer-links"><a href="mailto:nursultan.o@portalcollege.com">nursultan.o@portalcollege.com</a><a href="https://github.com/nursultano-alt" target="_blank" rel="noopener">GitHub · nursultano-alt</a></div></div>
+      </div>
+      <div class="footer-bottom"><span>Naiper Lab · Open-Source Rust Desktop Suite</span><span class="mono">apps.naiper.dev</span></div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>

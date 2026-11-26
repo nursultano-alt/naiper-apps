@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Инструкция по использованию «Кэрин» — Naiper Apps</title>
+  <meta name="description" content="Подробная инструкция: как запустить Кэрин (KerinClass), подключить студентов по Wi-Fi или через поддомен class.naiper.dev, провести раунды и Джем.">
+  <script src="/assets/js/boot.js"></script>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="/">
+        <span class="brand-mark">N//R</span>
+        <span class="brand-meta"><span class="brand-name">Naiper Apps</span><span class="brand-sub">apps.naiper.dev</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a class="nav-link" href="/">Главная</a>
+        <a class="nav-link" href="/apps">Приложения</a>
+        <a class="nav-link" href="/download">Скачать</a>
+        <a class="nav-link" href="/guide" aria-current="page">Инструкция</a>
+        <a class="nav-link" href="/architecture">Архитектура</a>
+        <a class="nav-link" href="/faq">FAQ</a>
+        <a class="nav-link" href="/support">Поддержка</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="theme-switch" role="group" aria-label="Тема оформления">
+          <button class="theme-btn" type="button" data-set-theme="obsidian">Стекло</button>
+          <button class="theme-btn" type="button" data-set-theme="sand">Песок</button>
+          <button class="theme-btn" type="button" data-set-theme="graphite">Графит</button>
+        </div>
+        <a class="btn btn-primary btn-sm" href="/download">Скачать Кэрин</a>
+        <button class="burger-btn" id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Мобильное меню">
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-head">
+        <strong>Навигация</strong>
+        <button class="btn btn-sm btn-ghost" id="drawerCloseBtn" type="button" aria-label="Закрыть меню">✕</button>
+      </div>
+      <a class="nav-link" href="/">Главная</a>
+      <a class="nav-link" href="/apps">Приложения на Rust</a>
+      <a class="nav-link" href="/download">Скачать Кэрин (Alpha)</a>
+      <a class="nav-link" href="/guide" aria-current="page">Инструкция по запуску</a>
+      <a class="nav-link" href="/architecture">Архитектура и UI</a>
+      <a class="nav-link" href="/faq">Частые вопросы</a>
+      <a class="nav-link" href="/support">Поддержка и баги</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <div class="breadcrumbs"><a href="/">Главная</a><span>/</span><span>Инструкция</span></div>
+        <div class="eyebrow-row">
+          <span class="badge badge-sage">Руководство преподавателя</span>
+          <span class="badge">Кэрин (KerinClass)</span>
+        </div>
+        <h1>Как пользоваться «Кэрин» на занятии</h1>
+        <p class="page-lead">
+          Пошаговое руководство для ведущей: от первого открытия программы до подключения 60–80 студентов, настройки постоянного поддомена и экспорта результатов.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:8px">
+      <div class="wrap grid-2">
+        <div class="glass-card">
+          <span class="badge badge-sage" style="margin-bottom:10px">Шаг 1 · Запуск программы</span>
+          <h2 style="font-size:22px;margin-bottom:10px">Два способа старта на ноутбуке</h2>
+          <ul class="spec-list" style="margin-bottom:14px">
+            <li><strong>Как обычную программу:</strong> запустите <code>Занятие.exe</code> (или ярлык после <code>Кэрин — установщик.exe</code>). Сразу откроются «Панель ведущей» и «Экран ТВ» (на втором мониторе/проекторе раскрывается на весь экран).</li>
+            <li><strong>Запасной вариант в браузере:</strong> двойной клик по <code>ЗАПУСТИТЬ.cmd</code> (или <code>ЗАПУСТИТЬ.cmd -Tunnel</code> для запуска сразу с публичной ссылкой).</li>
+            <li><strong>Стандартный PIN:</strong> локальный вход открывается автоматически, базовый PIN — <code>1234</code>. Перед включением внешней ссылки <strong>обязательно смените PIN</strong> в окне «Доступ и QR».</li>
+          </ul>
+          <div class="code-block">
+<pre style="margin:0">Панель ведущей: http://127.0.0.1:3000/host
+Экран ТВ / зал: http://127.0.0.1:3000/tv
+Демо-режим:     http://127.0.0.1:3000/demo.html</pre>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <span class="badge badge-rust" style="margin-bottom:10px">Шаг 2 · Подключение зала</span>
+          <h2 style="font-size:22px;margin-bottom:10px">3 способа подключения студентов</h2>
+          <ul class="spec-list">
+            <li><strong>1. Школьный / общий Wi-Fi:</strong> на экране ТВ и в «Доступ и QR» отображается локальный адрес вида <code>http://192.168.X.XX:3000</code> и QR-код. Телефоны должны быть в той же сети.</li>
+            <li><strong>2. Мгновенная ссылка (0 настроек):</strong> в «Доступ и QR» нажмите «Включить публичную ссылку». Внутри запустится Cloudflare Quick Tunnel и появится HTTPS-адрес <code>trycloudflare.com</code> — работает даже с мобильного интернета, если Wi-Fi изолирует клиентов.</li>
+            <li><strong>3. Постоянный поддомен (<code>class.naiper.dev</code>):</strong> один раз запустите <code>Настроить_домен_naiper.cmd</code>, авторизуйтесь в Cloudflare (выбрав зону <code>naiper.dev</code>). Корневой сайт <code>naiper.dev</code> не затрагивается.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Шаг 3 · Режимы работы</div>
+            <h2>Подготовка, живые раунды и режим Джема</h2>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="glass-card">
+            <h3 style="font-size:19px;margin-bottom:10px">1. Состав и разбиение</h3>
+            <p style="color:var(--text-soft);font-size:14px;margin-bottom:12px">
+              При старте загружается встроенный список студентов (или ваш собственный CSV). Выберите число команд и режим:
+            </p>
+            <ul class="spec-list">
+              <li><strong>Квоты по курсам</strong> — равномерно смешивает 1, 2 и 3 курсы</li>
+              <li><strong>Битва курсов</strong> — команды формируются внутри курсов</li>
+              <li><strong>Минимальный сдвиг</strong> и анти-повтор <code>split.js</code></li>
+              <li><strong>Опоздавшие</strong> — докидываются в 1 клик без перетасовки остальных</li>
+            </ul>
+          </div>
+
+          <div class="glass-card">
+            <h3 style="font-size:19px;margin-bottom:10px">2. Роли и ротация</h3>
+            <p style="color:var(--text-soft);font-size:14px;margin-bottom:12px">
+              В каждой команде назначаются роли: <strong>Спикер</strong>, <strong>Писарь</strong> (отправляет ответ команды) и <strong>Таймкипер</strong>.
+            </p>
+            <ul class="spec-list">
+              <li>Фильтр ротации «Сначала кто ещё не был в роли» или приоритет по курсу</li>
+              <li>Закрепление конкретных студентов или передача роли внутри команды</li>
+              <li>Таймер с синхронизацией до секунды, паузой и кнопкой <code>+1 мин</code></li>
+              <li>Объявления на ТВ и точечные подсказки выбранным столам</li>
+            </ul>
+          </div>
+
+          <div class="glass-card">
+            <h3 style="font-size:19px;margin-bottom:10px">3. Режим Джем / Хакатон</h3>
+            <p style="color:var(--text-soft);font-size:14px;margin-bottom:12px">
+              Переключатель в верхней части «Подготовки» переводит зал в формат длинного хакатона с чекпоинтами.
+            </p>
+            <ul class="spec-list">
+              <li>Список контрольных точек (чекпоинтов) и статусы сдачи команд</li>
+              <li>Напоминания не сдавшим участникам на телефон</li>
+              <li>Экспорт составов и ответов в Excel-безопасный CSV (UTF-8 BOM, <code>;</code>)</li>
+              <li>Сохранность живой базы в <code>%LOCALAPPDATA%\KerinClass\data</code></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap grid-2">
+        <div class="glass-card">
+          <div class="section-kicker">Шаг 4 · Проверка без зала</div>
+          <h2 style="font-size:22px;margin-bottom:10px">Демо-стенд (/demo.html)</h2>
+          <p style="color:var(--text-soft);margin-bottom:12px">
+            Чтобы протестировать рассадку и сбор ответов в одиночку, откройте <code>http://127.0.0.1:3000/demo.html</code>. Страница позволяет в 1 клик сымитировать вход 20 виртуальных студентов, сформировать 8 команд и сдать ответы за Писарей.
+          </p>
+          <p style="color:var(--text-soft);font-size:13.5px">
+            По умолчанию <code>/demo.html</code> доступен только локально или при активной сессии ведущей (<code>ALLOW_DEMO=0</code>), чтобы посторонние из интернета не вмешивались в занятие.
+          </p>
+        </div>
+
+        <div class="glass-card">
+          <div class="thumb-shot" style="margin-bottom:12px">
+            <img src="/assets/screens/kerin-host-prepare.png" alt="Экран подготовки занятия в Кэрин">
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <span style="font-size:13.5px;color:var(--text-soft)">Остались вопросы по запуску или сети?</span>
+            <div style="display:flex;gap:8px">
+              <a class="btn btn-sm" href="/faq">Открыть FAQ</a>
+              <a class="btn btn-sm btn-primary" href="/support">Написать в поддержку</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="margin-bottom:10px"><span class="brand-mark">N//R</span><span class="brand-meta"><span class="brand-name">Naiper Apps</span><span class="brand-sub">apps.naiper.dev</span></span></div>
+          <p style="font-size:13.5px;color:var(--text-soft)">Открытые настольные программы на Rust и Tauri 2.</p>
+        </div>
+        <div class="footer-col"><h4>Разделы</h4><div class="footer-links"><a href="/">Главная</a><a href="/apps">Приложения на Rust</a><a href="/download">Скачать Кэрин</a><a href="/guide">Инструкция</a></div></div>
+        <div class="footer-col"><h4>Техническое</h4><div class="footer-links"><a href="/architecture">Архитектура и UI</a><a href="/faq">Частые вопросы</a><a href="/support">Поддержка и баги</a></div></div>
+        <div class="footer-col"><h4>Контакт</h4><div class="footer-links"><a href="mailto:nursultan.o@portalcollege.com">nursultan.o@portalcollege.com</a><a href="https://github.com/nursultano-alt" target="_blank" rel="noopener">GitHub · nursultano-alt</a></div></div>
+      </div>
+      <div class="footer-bottom"><span>Naiper Lab · Open-Source Rust Desktop Suite</span><span class="mono">apps.naiper.dev</span></div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>
