@@ -2,10 +2,15 @@
   "name": "naiper-apps",
   "main": "worker.js",
   "compatibility_date": "2025-01-01",
+  "workers_dev": true,
   "routes": [
     {
       "pattern": "apps.naiper.dev",
       "custom_domain": true
+    },
+    {
+      "pattern": "apps.naiper.dev/*",
+      "zone_name": "naiper.dev"
     }
   ],
   "assets": {
